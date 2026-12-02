@@ -33,16 +33,16 @@ Nhóm tiếp tục đúng case đã chọn ở ngày 17.
 
 ## 3. Three Solution Options
 
-Chưa chốt tại Giai đoạn 0. Xem `three-option-design-sheet.md`.
+Option C đã được Phạm Việt Hưng thiết kế và dựng prototype. Option A/B vẫn chờ các thành viên còn lại chốt và triển khai.
 
-- Option A: `TODO`
-- Option B: `TODO`
-- Option C: Follow-through Coordinator — AI phát hiện task thiếu owner/deadline, chuẩn bị hành động xác nhận và chờ người dùng duyệt.
-- Link prototype: xem `prototype-link.md`; file prototype: `prototype/option-c.html`.
+- Option A: `TODO — thành viên phụ trách bổ sung.`
+- Option B: `TODO — thành viên phụ trách bổ sung.`
+- Option C — Follow-through Coordinator: AI phát hiện task thiếu owner/deadline, hiển thị evidence và chuẩn bị hành động xác nhận; người dùng duyệt trước khi gửi.
+- Link prototype: xem `prototype-link.md`; file prototype Option C: `prototype/option-c.html`.
 
 ## 4. Đóng góp của từng thành viên
 
-- **Phạm Việt Hưng — 2A202603370:** Phụ trách Option C — Follow-through Coordinator; TODO: hoàn thiện prototype, Decision Table và hỗ trợ kiểm tra chéo.
+- **Phạm Việt Hưng — 2A202603370:** Phụ trách Option C — Follow-through Coordinator. Đã hoàn thiện đặc tả Critical Interaction, Common Transcript Fixture, Action Queue/canned messages, trạng thái Approve/Cancel/Undo/Reset và prototype HTML tại `prototype/option-c.html`. Đã khai báo dữ liệu synthetic và hỗ trợ kiểm tra tính nhất quán của flow.
 - **Võ Thị Phương Nhung — 2A202603918:** TODO: option phụ trách, Decision Table, hỗ trợ đồng đội.
 - **Chu Mai Hồng — 2A202603377:** TODO: option phụ trách, Decision Table, hỗ trợ đồng đội.
 

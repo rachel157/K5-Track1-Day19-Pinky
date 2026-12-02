@@ -7,8 +7,9 @@
 
 ## Context
 
-- Câu hỏi xác thực bối cảnh: TODO
-- Outcome Task: TODO
+- Câu hỏi xác thực bối cảnh: `Gần đây bạn có từng gặp khó khăn khi xác nhận ai phụ trách việc gì và deadline sau một cuộc họp online không?`
+- Outcome Task: `Trong tình huống cuộc họp vừa kết thúc, hãy thử dùng lần lượt Option A, B và C để chuyển nội dung thành các task rõ ràng, xử lý điểm chưa chắc chắn và đưa task cần thiết vào trạng thái chờ người phụ trách xác nhận.`
+- Ghi chú: Đây là kịch bản chuẩn bị trước; chưa phải kết quả test thực tế.
 
 ## Fact-First Observations
 
