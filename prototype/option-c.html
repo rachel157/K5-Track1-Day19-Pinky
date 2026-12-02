@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Option C — Follow-through Coordinator</title>
+<style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#182230;background:#f4f7fb;line-height:1.45}*{box-sizing:border-box}body{margin:0}.app{max-width:1080px;margin:0 auto;padding:24px}.top{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:20px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:#55708f;font-weight:700}.top h1{margin:4px 0;font-size:25px}.top p{margin:0;color:#64748b}.badge{background:#e2edf9;color:#24527e;padding:5px 10px;border-radius:999px;font-size:12px;font-weight:700}.card{background:#fff;border:1px solid #dbe4ef;border-radius:14px;padding:20px;box-shadow:0 6px 18px #183b5b0d;margin-bottom:16px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.screen{display:none}.screen.active{display:block}.bar{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.bar h2{margin:0;font-size:19px}.muted{color:#64748b}.fixture{background:#f8fafc;border:1px solid #e2e8f0;border-radius:10px;padding:14px}.quote{border-left:3px solid #759cc4;padding-left:12px;margin:10px 0;color:#334155}.task{border:1px solid #dbe4ef;border-radius:11px;padding:14px;margin:10px 0;background:#fff}.task.warn{border-color:#f5c978;background:#fffbf0}.task h3{font-size:15px;margin:0 0 8px}.meta{display:flex;flex-wrap:wrap;gap:7px;margin:8px 0}.pill{font-size:12px;border-radius:999px;padding:4px 8px;background:#eef2f7;color:#43546a}.pill.warn{background:#fff0c9;color:#8a5c00}.pill.good{background:#dcfce7;color:#17663a}.evidence{background:#f8fafc;border-radius:8px;padding:10px;font-size:13px;color:#475569;margin-top:10px}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px}.btn{border:0;border-radius:9px;padding:10px 14px;font-weight:700;cursor:pointer;background:#e5ebf2;color:#23354b}.btn.primary{background:#2563eb;color:#fff}.btn.danger{background:#fee2e2;color:#991b1b}.btn.ghost{background:transparent;border:1px solid #cbd5e1}.btn:disabled{opacity:.5;cursor:not-allowed}.notice{padding:12px;border-radius:9px;background:#eff6ff;color:#1e4f86;border:1px solid #cfe2fa}.success{padding:14px;border-radius:9px;background:#ecfdf3;color:#17663a;border:1px solid #b7ebca}.step{display:flex;gap:8px;margin:0 0 18px}.step span{padding:6px 10px;border-radius:999px;background:#e8edf4;color:#64748b;font-size:12px}.step .on{background:#2563eb;color:white}.field{display:flex;flex-direction:column;gap:5px;margin:10px 0}.field label{font-size:13px;font-weight:700;color:#475569}.field input,.field textarea,.field select{border:1px solid #cbd5e1;border-radius:8px;padding:9px;font:inherit}.footer{font-size:12px;color:#64748b;text-align:center;margin-top:20px}@media(max-width:760px){.grid{grid-template-columns:1fr}.top{align-items:flex-start;flex-direction:column}.app{padding:16px}}
+</style>
+</head>
+<body>
+<main class="app">
+  <header class="top"><div><div class="eyebrow">Option C · Follow-through Coordinator</div><h1>Biến nội dung họp thành việc có người xác nhận</h1><p>AI đề xuất và chuẩn bị follow-through; bạn luôn duyệt trước khi gửi.</p></div><span class="badge">Synthetic prototype</span></header>
+  <div class="step"><span id="s1" class="on">1 · Context</span><span id="s2">2 · Review</span><span id="s3">3 · Confirm</span></div>
+
+  <section id="screen1" class="screen active">
+    <div class="card"><div class="bar"><h2>Weekly Project Check-in</h2><span class="pill">Transcript ready</span></div><div class="grid"><div><p class="muted">60 phút · 4 người tham dự</p><div class="fixture"><strong>Transcript mô phỏng</strong><div class="quote">Hưng: Phần báo cáo tiến độ tuần này cần hoàn thành trước cuối tuần.</div><div class="quote">Hồng: Mình sẽ cập nhật tài liệu dự án trước ngày 05/12.</div><div class="quote">Nhung: Phần prototype thì để mình kiểm tra sau.</div><div class="quote">Hưng: Được, vậy mọi người tự theo dõi phần của mình nhé.</div></div></div><div><div class="notice"><strong>AI sẽ làm gì?</strong><br>Phát hiện task, điểm thiếu owner/deadline và chuẩn bị yêu cầu xác nhận. AI chưa gửi gì cho nhóm.</div><div class="actions"><button class="btn primary" onclick="go(2)">Review action items</button></div></div></div></div>
+  </section>
+
+  <section id="screen2" class="screen">
+    <div class="card"><div class="bar"><h2>AI Action Queue</h2><span class="pill warn">2 items need attention</span></div><div class="notice">AI đã phát hiện các điểm chưa đủ căn cứ. Hãy mở evidence và chọn cách xử lý trước khi gửi.</div>
+      <div class="task warn"><h3>Chuẩn bị báo cáo tiến độ</h3><div class="meta"><span class="pill warn">Owner: Chưa xác định</span><span class="pill warn">Deadline: “Trước cuối tuần”</span><span class="pill">Confidence: Trung bình</span></div><div class="evidence"><strong>Evidence:</strong> “Phần báo cáo tiến độ tuần này cần hoàn thành trước cuối tuần.”<br><span class="muted">AI không tìm thấy owner và ngày cụ thể.</span></div><div class="actions"><button class="btn primary" onclick="openResolve()">Resolve issue</button><button class="btn ghost" onclick="rejectTask()">Reject suggestion</button></div></div>
+      <div class="task"><h3>Cập nhật tài liệu dự án</h3><div class="meta"><span class="pill good">Owner: Chu Mai Hồng</span><span class="pill good">Deadline: 05/12</span><span class="pill">Confidence: Cao</span></div><div class="evidence"><strong>Evidence:</strong> “Mình sẽ cập nhật tài liệu dự án trước ngày 05/12.”</div></div>
+      <div class="task warn"><h3>Kiểm tra prototype</h3><div class="meta"><span class="pill good">Owner: Võ Thị Phương Nhung</span><span class="pill warn">Deadline: Chưa xác định</span><span class="pill">Confidence: Thấp</span></div><div class="evidence"><strong>Evidence:</strong> “Phần prototype thì để mình kiểm tra sau.”</div></div>
+      <div id="resolve" class="card" style="display:none;margin:14px 0 0;background:#f8fafc"><h3>Resolve: Chuẩn bị báo cáo tiến độ</h3><p class="muted">Chọn một hành động. Bạn có thể sửa trước khi gửi.</p><div class="field"><label>Hành động</label><select id="resolution"><option value="ask">Hỏi nhóm xác nhận owner và deadline</option><option value="edit">Sửa thủ công</option><option value="unresolved">Đánh dấu cần xử lý thủ công</option></select></div><div class="field"><label>Ghi chú gửi đi</label><textarea id="note" rows="3">Nhóm cần xác nhận người phụ trách và deadline chính xác cho task “Chuẩn bị báo cáo tiến độ”.</textarea></div><div class="actions"><button class="btn primary" onclick="preview()">Preview action</button><button class="btn ghost" onclick="closeResolve()">Cancel</button></div></div>
+      <div class="actions"><button class="btn primary" onclick="preview()">Continue to preview</button><button class="btn ghost" onclick="go(1)">Back</button></div>
+    </div>
+  </section>
+
+  <section id="screen3" class="screen">
+    <div class="card"><div class="bar"><h2>Preview before sending</h2><span class="pill warn">Human approval required</span></div><div id="previewBox" class="notice"><strong>Draft action:</strong><br>Ask the group to confirm owner and exact deadline for “Chuẩn bị báo cáo tiến độ”.<br><br><strong>Recipients:</strong> Project group<br><strong>Evidence:</strong> Transcript line 1<br><strong>Current status:</strong> Needs confirmation</div><div class="actions"><button class="btn primary" onclick="sendAction()">Approve & send for confirmation</button><button class="btn ghost" onclick="go(2)">Edit</button><button class="btn danger" onclick="cancelAction()">Cancel</button></div><div id="result" style="margin-top:14px"></div></div>
+  </section>
+  <div class="actions"><button class="btn ghost" onclick="resetAll()">Reset prototype</button></div>
+  <p class="footer">Synthetic/canned AI output · Không kết nối API · Prototype phục vụ kiểm thử tương tác</p>
+</main>
+<script>
+const screens=[1,2,3];
+function go(n){screens.forEach(i=>document.getElementById('screen'+i).classList.toggle('active',i===n));[1,2,3].forEach(i=>document.getElementById('s'+i).classList.toggle('on',i===n));window.scrollTo({top:0,behavior:'smooth'})}
+function openResolve(){document.getElementById('resolve').style.display='block';document.getElementById('resolve').scrollIntoView({behavior:'smooth',block:'center'})}
+function closeResolve(){document.getElementById('resolve').style.display='none'}
+function preview(){const mode=document.getElementById('resolution')?.value||'ask';const labels={ask:'Ask the group to confirm owner and exact deadline',edit:'Save the manually edited task details',unresolved:'Mark the task as unresolved for manual follow-up'};document.getElementById('previewBox').innerHTML='<strong>Draft action:</strong><br>'+labels[mode]+' for “Chuẩn bị báo cáo tiến độ”.<br><br><strong>Recipients:</strong> '+(mode==='ask'?'Project group':'No message will be sent')+'<br><strong>Evidence:</strong> Transcript line 1<br><strong>Current status:</strong> Needs confirmation';go(3)}
+function sendAction(){document.getElementById('result').innerHTML='<div class="success"><strong>Action approved.</strong><br>Task status: <strong>Waiting for owner confirmation</strong>.<br>No real message was sent. This is a prototype simulation.<div class="actions"><button class="btn ghost" onclick="undoAction()">Undo</button></div></div>'}
+function undoAction(){document.getElementById('result').innerHTML='<div class="notice">Action undone. The task is back to <strong>Needs confirmation</strong>.</div>'}
+function cancelAction(){document.getElementById('result').innerHTML='<div class="notice">Action cancelled. No message was sent.</div>'}
+function rejectTask(){alert('Đề xuất đã bị từ chối trong mô phỏng. Không có dữ liệu thật nào thay đổi.')}
+function resetAll(){document.getElementById('result').innerHTML='';closeResolve();go(1)}
+</script>
+</body>
+</html>

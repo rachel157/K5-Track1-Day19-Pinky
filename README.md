@@ -37,8 +37,8 @@ Chưa chốt tại Giai đoạn 0. Xem `three-option-design-sheet.md`.
 
 - Option A: `TODO`
 - Option B: `TODO`
-- Option C: `TODO`
-- Link prototype: xem `prototype-link.md`.
+- Option C: Follow-through Coordinator — AI phát hiện task thiếu owner/deadline, chuẩn bị hành động xác nhận và chờ người dùng duyệt.
+- Link prototype: xem `prototype-link.md`; file prototype: `prototype/option-c.html`.
 
 ## 4. Đóng góp của từng thành viên
 
