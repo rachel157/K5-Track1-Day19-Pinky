@@ -1,0 +1,283 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tra cứu lại nội dung cuộc họp · Phương án B</title>
+<style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#1f2937;background:#f6f8fb;line-height:1.5;--blue:#2563eb;--ink:#162235;--muted:#64748b;--line:#e2e8f0;--soft:#f8fafc;--amber:#a16207;--amber-bg:#fff8e7;--green:#166534;--green-bg:#ecfdf3}*{box-sizing:border-box}body{margin:0}.app{max-width:1120px;margin:auto;padding:24px}.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:20px}.eyebrow{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#64748b;font-weight:800}.top h1{margin:5px 0 4px;color:var(--ink);font-size:28px;letter-spacing:-.02em}.top p{margin:0;color:var(--muted)}.badge{white-space:nowrap;background:#e8f0ff;color:#1d4ed8;padding:7px 11px;border-radius:99px;font-size:12px;font-weight:800}.steps{display:flex;gap:10px;margin:0 0 22px}.steps span{padding:8px 13px;border-radius:99px;background:#e9eef5;color:#64748b;font-size:13px;font-weight:700}.steps .on{background:#dbeafe;color:#1d4ed8}.screen{display:none}.screen.active{display:block}.card{background:white;border:1px solid var(--line);border-radius:18px;padding:24px;box-shadow:0 8px 24px #183b5b0b;margin-bottom:16px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:18px}.bar{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px}.bar h2{margin:2px 0 0;color:var(--ink);font-size:21px}.muted{color:var(--muted)}.small{font-size:13px}.meeting-meta{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}.tag{display:inline-flex;align-items:center;gap:5px;padding:6px 9px;border-radius:99px;background:#f1f5f9;color:#475569;font-size:12px;font-weight:700}.fixture{background:var(--soft);border:1px solid var(--line);border-radius:12px;padding:15px}.quote{border-left:3px solid #93c5fd;padding-left:12px;margin:10px 0;color:#334155;font-size:14px}.notice{padding:15px;border-radius:12px;background:#eff6ff;color:#1e4f86;border:1px solid #cfe2fa}.actions{display:flex;flex-wrap:wrap;gap:9px;margin-top:18px}.btn{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-size:14px;font-weight:800;cursor:pointer;background:#e8edf3;color:#26384e}.btn.primary{background:var(--blue);color:white}.btn.danger{background:#fff0f0;color:#a33b3b;border:1px solid #f3caca}.btn.ghost{background:white;border:1px solid #cbd5e1}.btn:focus-visible,.field input:focus-visible,.field textarea:focus-visible,.field select:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}.pill{font-size:12px;border-radius:99px;padding:5px 8px;background:#eef2f7;color:#43546a;font-weight:700}.pill.warn{background:#ffedb5;color:var(--amber)}.pill.good{background:#dcfce7;color:var(--green)}.field{display:flex;flex-direction:column;gap:5px;margin:11px 0}.field label{font-size:13px;font-weight:800;color:#475569}.field input,.field textarea,.field select{border:1px solid #cbd5e1;border-radius:9px;padding:10px;font:inherit;background:white}.confirm-grid{display:grid;grid-template-columns:1fr .8fr;gap:16px}.timeline{border-left:2px solid #dbeafe;padding-left:17px;margin:8px 0}.event{position:relative;margin:0 0 19px}.event:before{content:"";position:absolute;left:-24px;top:4px;width:10px;height:10px;border-radius:50%;background:#93c5fd;border:3px solid #eff6ff}.event.current:before{background:#2563eb}.event strong{display:block;font-size:13px}.event span{font-size:12px;color:var(--muted)}.success{padding:16px;border-radius:12px;background:var(--green-bg);color:var(--green);border:1px solid #b7ebca}.footer{font-size:12px;color:var(--muted);text-align:center;margin-top:20px}.reset{margin-top:4px}
+/* ---- Phương án B ---- */
+.btn.sm{padding:7px 11px;font-size:13px}.btn[disabled]{opacity:.45;cursor:not-allowed}
+.player{display:flex;align-items:center;gap:12px;padding:14px 18px}
+.player input[type=range]{flex:1;min-width:140px;accent-color:var(--blue)}
+.time{font-variant-numeric:tabular-nums;font-size:13px;font-weight:800;color:var(--ink);white-space:nowrap}
+.nowline{font-size:12px;color:var(--muted);max-width:300px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lookup{display:grid;grid-template-columns:1.15fr .85fr;gap:16px;align-items:start}
+.lookup>.card{margin:0}
+.searchrow{display:flex;gap:8px;margin-top:6px}
+.searchrow input{flex:1;min-width:0;border:1px solid #cbd5e1;border-radius:10px;padding:11px 12px;font:inherit;font-size:15px}
+.chips,.chiprow{display:flex;flex-wrap:wrap;gap:7px}.chips{margin:12px 0 4px}.chiprow{margin:6px 0}
+.chip{border:1px solid #cbd5e1;background:#fff;border-radius:99px;padding:6px 11px;font:inherit;font-size:13px;color:#334155;cursor:pointer}
+.chip:hover{border-color:#93c5fd;background:#f8fbff}.chip.on{background:#dbeafe;border-color:#93c5fd;color:#1d4ed8;font-weight:700}
+.empty{margin-top:16px;padding:18px;border:1px dashed #cbd5e1;border-radius:14px;color:var(--muted);font-size:14px;text-align:center}
+.answer{margin-top:16px;border:1px solid var(--line);border-radius:14px;padding:16px}
+.answer.found{border-color:#b7ebca;background:#fbfefc}.answer.unclear{border:1.5px solid #f3c66b;background:var(--amber-bg)}.answer.none,.answer.keyword{background:var(--soft)}
+.ans-q{font-size:13px;color:var(--muted);margin-bottom:8px}
+.ans-text{font-size:16px;font-weight:800;color:var(--ink);margin:10px 0 4px}
+.seg{background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px;margin-top:10px}
+.seg-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:13px}
+.ts-btn{border:0;background:#e8f0ff;color:#1d4ed8;font:inherit;font-size:12px;font-weight:800;border-radius:8px;padding:5px 8px;cursor:pointer;font-variant-numeric:tabular-nums}
+.seg blockquote{margin:8px 0;padding-left:12px;border-left:3px solid #93c5fd;color:#1f2937;font-size:14px}
+.ctx{font-size:12px;color:#94a3b8;margin:4px 0}
+.seg-actions{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+mark{background:#fde68a;color:inherit;border-radius:3px;padding:0 2px}
+.ltag{font-size:11px;font-weight:700;background:#eef2f7;color:#475569;border-radius:99px;padding:2px 7px;margin-left:4px;white-space:nowrap}
+.panel{position:sticky;top:16px;max-height:calc(100vh - 32px);overflow:auto;padding:18px}
+.panel h3{margin:0 0 4px;font-size:15px;color:var(--ink)}
+.chapters{list-style:none;padding:0;margin:6px 0 14px}
+.chapters button{display:flex;gap:10px;width:100%;text-align:left;background:none;border:0;padding:7px 8px;border-radius:8px;font:inherit;font-size:13px;color:#334155;cursor:pointer}
+.chapters button:hover{background:#f1f5f9}.chapters .ts{color:var(--blue);font-weight:700;font-variant-numeric:tabular-nums}
+.chap-h{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.08em;color:#64748b;margin:14px 0 4px;padding:0 8px}
+.line{display:grid;grid-template-columns:64px 1fr;gap:8px;padding:8px;border-radius:9px;font-size:13px;color:#334155;transition:background .2s}
+.line b{color:var(--ink)}
+.line .ts{border:0;background:none;padding:0;font:inherit;font-size:12px;color:var(--blue);cursor:pointer;font-variant-numeric:tabular-nums;text-align:left;align-self:start;padding-top:1px}
+.line.now{background:#f5f9ff;box-shadow:inset 3px 0 0 var(--blue)}
+.line.hl{background:#fef3c7;box-shadow:inset 3px 0 0 #f59e0b}
+.count{font-size:12px;color:var(--muted);margin:4px 0 0}
+.chip:focus-visible,.ts-btn:focus-visible,.chapters button:focus-visible,.line .ts:focus-visible,.searchrow input:focus-visible,.player input:focus-visible{outline:3px solid #93c5fd;outline-offset:2px}
+.chat{background:#eef2f7;border-radius:16px;padding:14px;margin-top:6px}
+.chat-head{font-size:12px;font-weight:800;color:#64748b;margin:0 0 8px 4px}
+.bubble{background:#fff;border-radius:4px 14px 14px 14px;padding:14px 16px;box-shadow:0 1px 2px #0f172a14;font-size:14px}
+.bubble p{margin:0 0 8px}
+.msg-ans{padding:9px 11px;border-radius:10px;background:var(--soft);font-size:13px}
+.quote-card{border-left:3px solid #93c5fd;padding:4px 0 4px 10px;margin:8px 0;font-size:14px}
+.mts{font-size:12px;color:var(--blue);font-weight:800;font-variant-numeric:tabular-nums}
+.msg-foot{margin-top:10px;font-size:12px;color:var(--muted)}
+.event.done:before{background:#16a34a}
+.notes{padding:0}.notes summary{cursor:pointer;padding:16px 22px;font-weight:800;color:#475569;font-size:14px}
+.notes-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:0 22px 22px}
+.notes-grid h4{margin:0 0 6px;font-size:13px;color:var(--ink)}
+.notes-grid p,.notes-grid ul{margin:0;font-size:13px;color:#475569}.notes-grid ul{padding-left:18px}
+@media(max-width:760px){.app{padding:16px}.top{flex-direction:column}.hero,.confirm-grid,.lookup,.notes-grid{grid-template-columns:1fr}.steps{overflow:auto}.card{padding:18px}.panel{position:static;max-height:none}.player{flex-wrap:wrap}.nowline{max-width:100%;flex-basis:100%}}
+</style>
+</head>
+<body>
+<main class="app">
+<header class="top"><div><div class="eyebrow">Phương án B · Tra cứu lại nội dung cuộc họp</div><h1>Hỏi lại cuộc họp, nhận câu gốc kèm mốc thời gian</h1><p>Không cần tua bản ghi dài. Trợ lý chỉ trả lời bằng đoạn trích và nói rõ khi bản ghi không có thông tin.</p></div><span class="badge">Bản mô phỏng</span></header>
+<nav class="steps" aria-label="Các bước xử lý"><span id="s1" class="on">1 · Bối cảnh cuộc họp</span><span id="s2">2 · Tra cứu</span><span id="s3">3 · Chia sẻ đoạn trích</span></nav>
+
+<!-- Bước 1 -->
+<section id="screen1" class="screen active">
+<div class="card hero">
+ <div>
+  <div class="bar"><div><div class="eyebrow">Cuộc họp đã lưu · Thứ Tư, 02/12</div><h2>Họp kiểm tra tiến độ dự án</h2></div><span class="tag">Bản ghi đã sẵn sàng</span></div>
+  <div class="meeting-meta"><span class="tag">60 phút</span><span class="tag">4 người tham dự</span><span class="tag">18 đoạn chép lời</span><span class="tag">5 chủ đề</span></div>
+  <p class="muted">Tìm lại ai đã nói gì, lúc nào, mà không phải tua lại bản ghi hay hỏi lại từng người.</p>
+  <div class="actions"><button class="btn primary" onclick="go(2);$('q').focus()">Bắt đầu tra cứu</button></div>
+ </div>
+ <div class="fixture"><strong>Tình huống thử</strong>
+  <p class="small" style="margin:8px 0 0">Hai ngày sau cuộc họp, có tin nhắn trong nhóm chat:</p>
+  <div class="quote">Nhung: Báo cáo tiến độ tuần này ai làm thế mọi người?</div>
+  <p class="small muted" style="margin:0">Bạn không nhớ chắc. Bản ghi dài 60 phút. Hãy thử tìm câu trả lời mà không tua lại.</p>
+ </div>
+</div>
+<div class="notice"><strong>Trợ lý chỉ trích dẫn, không đoán.</strong><br>Mỗi câu trả lời đi kèm câu gốc và mốc thời gian. Nếu bản ghi không nói rõ, trợ lý nói “không rõ”. Không có gì được gửi nếu bạn chưa duyệt.</div>
+<details class="card notes" style="margin-top:16px"><summary>Ghi chú kiểm chứng cho nhóm (đóng mục này khi cho người dùng thử)</summary>
+ <div class="notes-grid">
+  <div><h4>Phương án này kiểm chứng</h4><p>Pain ở khâu truy xuất (retrieval, Insight 3). Nếu tìm lại được câu gốc kèm mốc thời gian, người dùng không cần tua bản ghi hoặc hỏi lại đồng đội.</p></div>
+  <div><h4>Bằng chứng từ phỏng vấn</h4><p>“Có những cuộc họp dài diễn ra khoảng 1 đến 2 tiếng thì việc xem lại nó rất mất thời gian.” (phỏng vấn của Chu Mai Hồng)</p></div>
+  <div><h4>Quan sát khi cho thử</h4><ul><li>Mất bao lâu để tìm được đoạn cần?</li><li>Người dùng gõ câu hỏi, bấm câu gợi ý hay dùng mục lục?</li><li>Họ có tin câu trả lời “bản ghi không nói rõ” không, hay vẫn tự mở bản ghi?</li><li>Tìm xong, họ gửi đoạn trích hay vẫn nhắn hỏi đồng đội?</li></ul></div>
+  <div><h4>Điều có thể bác bỏ</h4><p>Tìm lại nhanh nhưng việc vẫn không có người phụ trách, vì bản ghi vốn không có thông tin đó. Khi đó vấn đề nằm ở lúc chốt việc (phương án A) hoặc lúc xác nhận (phương án C).</p></div>
+ </div>
+</details>
+</section>
+
+<!-- Bước 2 -->
+<section id="screen2" class="screen">
+<div class="card player" role="group" aria-label="Trình phát bản ghi mô phỏng">
+ <button class="btn primary sm" id="playBtn" onclick="togglePlay()" aria-label="Phát">▶</button>
+ <span class="time" id="timeLabel">00:00:00 / 01:00:00</span>
+ <input type="range" id="seek" min="0" max="3600" value="0" aria-label="Vị trí trong bản ghi" oninput="seekTo(+this.value)">
+ <span class="nowline" id="nowLine">Âm thanh mô phỏng · không phát tiếng thật</span>
+</div>
+<div class="lookup">
+ <div class="card">
+  <form onsubmit="ask(event)"><label for="q" class="eyebrow">Bạn muốn tìm gì trong cuộc họp này?</label><div class="searchrow"><input id="q" autocomplete="off" placeholder="Ví dụ: ai làm báo cáo tiến độ?"><button class="btn primary">Tìm</button></div></form>
+  <div class="chips" id="chips" aria-label="Câu hỏi gợi ý"></div>
+  <div id="answer" aria-live="polite"><div class="empty">Chọn một câu gợi ý hoặc tự gõ câu hỏi.<br>Kết quả luôn kèm câu gốc và mốc thời gian.</div></div>
+ </div>
+ <aside class="card panel" id="panel" aria-label="Bản ghi cuộc họp">
+  <h3>Mục lục cuộc họp</h3>
+  <ol class="chapters" id="chapters"></ol>
+  <h3>Bản chép lời</h3>
+  <div id="filters"></div>
+  <p class="count" id="count"></p>
+  <div id="transcript"></div>
+ </aside>
+</div>
+<div class="actions"><button class="btn ghost" onclick="go(1)">Quay lại bối cảnh</button></div>
+</section>
+
+<!-- Bước 3 -->
+<section id="screen3" class="screen">
+<div class="card">
+ <div class="bar"><div><div class="eyebrow">Bước 3 · Chia sẻ</div><h2>Gửi đoạn trích thay vì hỏi lại từ đầu</h2></div><span class="tag">Cần bạn duyệt</span></div>
+ <div class="confirm-grid">
+  <div>
+   <div class="field"><label for="to">Gửi cho</label><select id="to" onchange="renderShare()"><option value="all">Cả nhóm dự án</option><option value="hung">Phạm Việt Hưng</option><option value="hong">Chu Mai Hồng</option><option value="nhung">Võ Thị Phương Nhung</option></select></div>
+   <div class="field"><label for="msg">Lời nhắn</label><textarea id="msg" rows="2" oninput="renderShare()"></textarea></div>
+   <div class="chat"><div class="chat-head" id="chatHead">Gửi tới: Cả nhóm dự án</div><div class="bubble" id="bubble"></div></div>
+   <div class="actions"><button class="btn primary" id="sendBtn" onclick="sendShare()">Duyệt và gửi</button><button class="btn ghost" onclick="go(2)">Quay lại tra cứu</button><button class="btn danger" id="cancelBtn" onclick="cancelShare()">Hủy</button></div>
+   <div id="result" style="margin-top:14px" aria-live="polite"></div>
+  </div>
+  <aside class="card" style="margin:0;background:#fbfdff"><h3 style="margin-top:0">Tiến trình</h3>
+   <div class="timeline">
+    <div class="event done"><strong>Đã tìm thấy đoạn trích</strong><span id="tlFound">Từ bản ghi 60 phút</span></div>
+    <div class="event current" id="tlSend"><strong>Đang chờ bạn duyệt</strong><span id="tlSendText">Chưa gửi tin nhắn nào</span></div>
+    <div class="event" id="tlOpen"><strong>Người nhận mở đúng đoạn</strong><span>Không cần tua lại bản ghi</span></div>
+   </div>
+   <p class="small muted" style="margin:0">Trợ lý không sửa câu gốc và không thêm thông tin ngoài bản ghi.</p>
+  </aside>
+ </div>
+</div>
+</section>
+
+<div class="actions reset"><button class="btn ghost" onclick="resetAll()">Đặt lại bản mô phỏng</button></div>
+<p class="footer">Dữ liệu và câu trả lời là mô phỏng · Không kết nối dịch vụ thật · Không phát âm thanh thật · Không gửi tin nhắn thật</p>
+</main>
+<script>
+const PEOPLE={hung:'Phạm Việt Hưng',hong:'Chu Mai Hồng',nhung:'Võ Thị Phương Nhung'};
+const SHORT={hung:'Hưng',hong:'Hồng',nhung:'Nhung'};
+const TAGS={decision:'Quyết định',task:'Đầu việc',time:'Mốc thời gian'};
+const TAG_WORDS={decision:'quyet dinh chot',task:'dau viec giao viec',time:'han moc thoi gian ngay'};
+const LINES=[
+{id:'t1',t:'00:02:10',sp:'hung',text:'Hôm nay mình rà tiến độ ba phần: báo cáo, tài liệu dự án và bản mẫu.',tags:[]},
+{id:'t2',t:'00:05:42',sp:'hong',text:'Tài liệu dự án đang thiếu phần mô tả luồng xác nhận việc.',tags:[]},
+{id:'t3',t:'00:08:15',sp:'hung',text:'Vậy tuần này mình giữ phạm vi Case 6, chưa làm phần nhắc việc tự động.',tags:['decision']},
+{id:'t4',t:'00:12:30',sp:'nhung',text:'Mình đề xuất thử với 3 cuộc họp thật của nhóm trước khi làm thêm tính năng.',tags:[]},
+{id:'t5',t:'00:14:05',sp:'hung',text:'Đồng ý, lấy 3 cuộc họp của nhóm làm dữ liệu thử.',tags:['decision']},
+{id:'t6',t:'00:16:40',sp:'hong',text:'Nếu dùng họp thật thì cần xin phép mọi người trước khi ghi âm.',tags:[]},
+{id:'t7',t:'00:17:05',sp:'hung',text:'Đúng, đầu mỗi buổi mình sẽ hỏi ý cả nhóm trước khi bật ghi âm.',tags:['task']},
+{id:'t8',t:'00:21:48',sp:'hung',text:'Phần báo cáo tiến độ tuần này cần hoàn thành trước cuối tuần.',tags:['task','time']},
+{id:'t9',t:'00:22:10',sp:'hong',text:'Mình sẽ cập nhật tài liệu dự án trước ngày 05/12.',tags:['task','time']},
+{id:'t10',t:'00:26:30',sp:'nhung',text:'Báo cáo tiến độ lần trước ai làm nhỉ?',tags:[]},
+{id:'t11',t:'00:26:45',sp:'hung',text:'Lần trước Hồng làm, tuần này để xem lại.',tags:[]},
+{id:'t12',t:'00:31:27',sp:'nhung',text:'Phần bản mẫu thì để mình kiểm tra sau.',tags:['task']},
+{id:'t13',t:'00:38:50',sp:'hong',text:'Guide phỏng vấn nên thêm câu đo thời gian tìm lại đoạn cần trong bản ghi.',tags:[]},
+{id:'t14',t:'00:40:12',sp:'hung',text:'Ừ, thêm vào guide. Nhung xem giúp có trùng câu cũ không nhé.',tags:['task']},
+{id:'t15',t:'00:40:30',sp:'nhung',text:'Ok, mình xem trong hôm nay.',tags:['time']},
+{id:'t16',t:'00:45:20',sp:'hong',text:'Bản ghi dài 1–2 tiếng thì tua lại tìm đúng đoạn rất mất thời gian.',tags:[]},
+{id:'t17',t:'00:52:05',sp:'hung',text:'Buổi họp tiếp theo là thứ Hai, 07/12.',tags:['time']},
+{id:'t18',t:'00:58:40',sp:'hung',text:'Được, vậy mọi người tự theo dõi phần của mình nhé.',tags:[]}
+];
+const LINE=Object.fromEntries(LINES.map(l=>[l.id,l]));
+const CHAPTERS=[{title:'Mở đầu và phạm vi tuần này',from:'t1'},{title:'Dữ liệu thử nghiệm và ghi âm',from:'t4'},{title:'Giao việc: báo cáo, tài liệu, bản mẫu',from:'t8'},{title:'Guide phỏng vấn',from:'t13'},{title:'Lịch họp và chốt',from:'t17'}];
+const QA=[
+{q:'Ai phụ trách báo cáo tiến độ tuần này?',status:'unclear',answer:'Bản ghi không nêu rõ ai phụ trách báo cáo tiến độ tuần này.',note:'Có câu “Lần trước Hồng làm, tuần này để xem lại”. Đây không phải là giao việc, nên trợ lý không gán cho Hồng.',ev:['t8','t10','t11']},
+{q:'Hạn cập nhật tài liệu dự án là khi nào?',status:'found',answer:'Trước ngày 05/12. Chu Mai Hồng nhận việc này.',ev:['t9','t2']},
+{q:'Nhóm quyết định gì về nhắc việc tự động?',status:'found',answer:'Tuần này chưa làm phần nhắc việc tự động, giữ phạm vi Case 6.',ev:['t3']},
+{q:'Bản mẫu khi nào phải kiểm tra xong?',status:'unclear',answer:'Võ Thị Phương Nhung nhận kiểm tra bản mẫu, nhưng bản ghi không có hạn cụ thể.',note:'Câu gốc chỉ nói “kiểm tra sau”.',ev:['t12']},
+{q:'Buổi họp tiếp theo là khi nào?',status:'found',answer:'Thứ Hai, 07/12.',ev:['t17']},
+{q:'Ngân sách dự án được chốt bao nhiêu?',status:'none',answer:'Không có đoạn nào trong cuộc họp này nhắc đến ngân sách.',note:'Trợ lý không trả lời bằng thông tin ngoài bản ghi.',ev:[]}
+];
+const STOP=new Set('ai la gi khi nao cua cho co khong thi va nhu nay do duoc mot cac o de voi ve nhieu minh ban nhe nhi a da se dang roi vay the phai hay ma trong tu ok oi moi nguoi'.split(' '));
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const norm=s=>String(s).normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/g,'d').replace(/Đ/g,'D').toLowerCase();
+const toks=s=>norm(s).split(/[^a-z0-9]+/).filter(w=>w&&(w.length>1||/\d/.test(w))&&!STOP.has(w));
+const sec=t=>{const [h,m,s]=t.split(':').map(Number);return h*3600+m*60+s};
+const fmt=n=>[Math.floor(n/3600),Math.floor(n%3600/60),n%60].map(x=>String(x).padStart(2,'0')).join(':');
+const $=id=>document.getElementById(id);
+const isMobile=()=>window.matchMedia('(max-width:760px)').matches;
+const LINE_TOKS=Object.fromEntries(LINES.map(l=>[l.id,new Set(toks(l.text+' '+PEOPLE[l.sp]+' '+l.tags.map(t=>TAG_WORDS[t]).join(' ')))]));
+let filt={sp:'all',type:'all'},pos=0,playing=false,timer=null,lastRes=null,share=null,sent=false;
+
+function go(n){[1,2,3].forEach(i=>{$('screen'+i).classList.toggle('active',i===n);$('s'+i).classList.toggle('on',i===n)});window.scrollTo({top:0,behavior:'smooth'})}
+
+/* Bản ghi + mục lục + bộ lọc */
+function renderChips(){$('chips').innerHTML=QA.map((x,i)=>`<button class="chip" onclick="pick(${i})">${esc(x.q)}</button>`).join('')}
+function renderChapters(){$('chapters').innerHTML=CHAPTERS.map((c,i)=>`<li><button onclick="jumpChapter(${i})"><span class="ts">${LINE[c.from].t.slice(3)}</span>${esc(c.title)}</button></li>`).join('')}
+function renderTranscript(){
+ let h='';LINES.forEach(l=>{const ci=CHAPTERS.findIndex(c=>c.from===l.id);if(ci>=0)h+=`<div class="chap-h" id="C-${ci}">${ci+1} · ${esc(CHAPTERS[ci].title)}</div>`;
+ h+=`<div class="line" id="L-${l.id}"><button class="ts" onclick="seekLine('${l.id}',false)" aria-label="Chuyển tới ${l.t}">${l.t}</button><div><b>${SHORT[l.sp]}</b> · ${esc(l.text)}${l.tags.map(t=>`<span class="ltag">${TAGS[t]}</span>`).join('')}</div></div>`});
+ $('transcript').innerHTML=h;
+}
+function renderFilters(){
+ const sp=[['all','Mọi người'],['hung','Hưng'],['hong','Hồng'],['nhung','Nhung']],ty=[['all','Mọi loại'],['decision','Quyết định'],['task','Đầu việc'],['time','Mốc thời gian']];
+ const row=(key,arr,label)=>`<div class="chiprow" role="group" aria-label="${label}">${arr.map(([k,v])=>`<button class="chip${filt[key]===k?' on':''}" aria-pressed="${filt[key]===k}" onclick="setF('${key}','${k}')">${v}</button>`).join('')}</div>`;
+ $('filters').innerHTML=row('sp',sp,'Lọc theo người nói')+row('type',ty,'Lọc theo loại');
+}
+function setF(k,v){filt[k]=v;renderFilters();applyFilters()}
+function applyFilters(){let n=0;LINES.forEach(l=>{const ok=(filt.sp==='all'||l.sp===filt.sp)&&(filt.type==='all'||l.tags.includes(filt.type));$('L-'+l.id).hidden=!ok;if(ok)n++});$('count').textContent=`Đang hiện ${n}/${LINES.length} đoạn`}
+function scrollPanel(el,force){if(isMobile()){if(force)el.scrollIntoView({behavior:'smooth',block:'center'});return}$('panel').scrollTo({top:el.offsetTop-70,behavior:'smooth'})}
+function highlight(ids){document.querySelectorAll('.line.hl').forEach(e=>e.classList.remove('hl'));ids.forEach(i=>$('L-'+i)?.classList.add('hl'))}
+function showInTranscript(id){if($('L-'+id).hidden){filt={sp:'all',type:'all'};renderFilters();applyFilters()}highlight([id]);scrollPanel($('L-'+id),true)}
+function jumpChapter(i){const c=CHAPTERS[i];seekTo(sec(LINE[c.from].t));scrollPanel($('C-'+i),true)}
+
+/* Trình phát mô phỏng */
+function currentLine(){let c=null;for(const l of LINES){if(sec(l.t)<=pos)c=l;else break}return c}
+function updatePlayer(){
+ $('seek').value=pos;$('timeLabel').textContent=fmt(pos)+' / 01:00:00';
+ document.querySelectorAll('.line.now').forEach(e=>e.classList.remove('now'));
+ const cur=currentLine();if(cur)$('L-'+cur.id).classList.add('now');
+ $('nowLine').textContent=playing||pos>0?(cur?`${SHORT[cur.sp]}: ${cur.text}`:'Chưa đến đoạn có lời nói'):'Âm thanh mô phỏng · không phát tiếng thật';
+ $('playBtn').textContent=playing?'❚❚':'▶';$('playBtn').setAttribute('aria-label',playing?'Tạm dừng':'Phát');
+}
+function seekTo(s){pos=Math.max(0,Math.min(3600,s));updatePlayer()}
+function setPlaying(on){playing=on;clearInterval(timer);if(on)timer=setInterval(()=>{pos=Math.min(3600,pos+1);if(pos>=3600)setPlaying(false);updatePlayer()},1000);updatePlayer()}
+function togglePlay(){setPlaying(!playing)}
+function seekLine(id,play){seekTo(sec(LINE[id].t));highlight([id]);if(play){setPlaying(true);if(isMobile())window.scrollTo({top:0,behavior:'smooth'})}}
+
+/* Tra cứu */
+function pick(i){$('q').value=QA[i].q;runQuery(QA[i].q)}
+function ask(e){e.preventDefault();const q=$('q').value.trim();if(!q){$('answer').innerHTML='<div class="empty">Hãy nhập câu hỏi hoặc từ khóa.</div>';return}runQuery(q)}
+function runQuery(q){
+ const qs=[...new Set(toks(q))];
+ let best=null,bs=0;
+ QA.forEach(x=>{const ct=new Set(toks(x.q)),inter=qs.filter(w=>ct.has(w)).length;if(qs.length&&inter>=2&&inter/qs.length>=.6&&inter/ct.size>=.4){const s=inter/qs.length+inter/ct.size;if(s>bs){bs=s;best=x}}});
+ let res;
+ if(best)res={...best,marks:new Set([...qs,...toks(best.q)])};
+ else{
+  const need=Math.max(1,Math.ceil(qs.length*.5));
+  const scored=LINES.map(l=>({id:l.id,s:qs.filter(w=>LINE_TOKS[l.id].has(w)).length})).filter(x=>x.s>=need).sort((a,b)=>b.s-a.s||sec(LINE[a.id].t)-sec(LINE[b.id].t)).slice(0,4);
+  res=scored.length?{status:'keyword',answer:`${scored.length} đoạn khớp với từ khóa của bạn.`,note:'Câu hỏi tự gõ được tìm theo từ khóa. Bản mô phỏng chưa tóm tắt câu trả lời, hãy đọc câu gốc bên dưới.',ev:scored.map(x=>x.id),marks:new Set(qs)}
+   :{status:'none',answer:'Không tìm thấy đoạn nào khớp trong cuộc họp này.',note:'Thử từ khóa khác, chọn câu gợi ý hoặc xem mục lục. Trợ lý không trả lời bằng thông tin ngoài bản ghi.',ev:[],marks:new Set()};
+ }
+ renderAnswer(res,q);
+}
+function mark(text,marks){return text.split(/(\s+)/).map(w=>{const n=norm(w).replace(/[^a-z0-9]/g,'');return n&&marks.has(n)?`<mark>${esc(w)}</mark>`:esc(w)}).join('')}
+function segHTML(id,marks,evSet){
+ const i=LINES.findIndex(l=>l.id===id),l=LINES[i],prev=LINES[i-1],next=LINES[i+1];
+ const ctx=x=>x&&!evSet.has(x.id)?`<div class="ctx">${x.t} · ${SHORT[x.sp]}: ${esc(x.text)}</div>`:'';
+ return `<div class="seg"><div class="seg-head"><button class="ts-btn" onclick="seekLine('${id}',true)" aria-label="Nghe từ ${l.t}">▶ ${l.t}</button><strong>${esc(PEOPLE[l.sp])}</strong>${l.tags.map(t=>`<span class="ltag">${TAGS[t]}</span>`).join('')}</div>${ctx(prev)}<blockquote>${mark(l.text,marks)}</blockquote>${ctx(next)}<div class="seg-actions"><button class="btn ghost sm" onclick="showInTranscript('${id}')">Xem trong bản ghi</button><button class="btn ghost sm" onclick="shareLines(['${id}'])">Chia sẻ đoạn này</button></div></div>`;
+}
+function renderAnswer(res,q){
+ const [cls,label]={found:['good','Tìm thấy trong bản ghi'],unclear:['warn','Bản ghi không nói rõ'],none:['','Không có trong bản ghi'],keyword:['','Kết quả theo từ khóa']}[res.status];
+ const evSet=new Set(res.ev);
+ let h=`<div class="answer ${res.status}"><div class="ans-q">Bạn hỏi: “${esc(q)}”</div><span class="pill ${cls}">${label}</span><p class="ans-text">${esc(res.answer)}</p>${res.note?`<p class="small muted" style="margin:0">${esc(res.note)}</p>`:''}`;
+ if(res.ev.length)h+=res.ev.map(id=>segHTML(id,res.marks,evSet)).join('');
+ if(res.ev.length&&res.status!=='keyword')h+=`<div class="actions"><button class="btn primary" onclick="shareAnswer()">${res.status==='unclear'?'Nhờ nhóm xác nhận, kèm trích dẫn':'Chia sẻ câu trả lời kèm trích dẫn'}</button></div>`;
+ $('answer').innerHTML=h+'</div>';
+ lastRes={...res,q};
+ highlight(res.ev);
+ if(res.ev.length)scrollPanel($('L-'+res.ev[0]),false);
+}
+
+/* Chia sẻ */
+const DEFAULT_MSG={unclear:'Mình tra lại buổi họp 02/12 nhưng bản ghi chưa nói rõ. Mọi người xác nhận giúp nhé:',found:'Mình tra lại buổi họp 02/12, gửi lại đoạn liên quan:',segment:'Gửi bạn đoạn này trong buổi họp 02/12:'};
+function openShare(s){share=s;$('to').value='all';$('msg').value=DEFAULT_MSG[s.status];sent=false;$('result').innerHTML='';$('sendBtn').disabled=false;$('cancelBtn').disabled=false;setTimeline(false);$('tlFound').textContent=`${s.lines.length} đoạn từ bản ghi 60 phút`;renderShare();go(3)}
+function shareAnswer(){if(lastRes)openShare({status:lastRes.status,answer:lastRes.answer,lines:lastRes.ev})}
+function shareLines(ids){openShare({status:'segment',answer:null,lines:ids})}
+function renderShare(){
+ if(!share)return;const to=$('to').value;
+ $('chatHead').textContent='Gửi tới: '+(to==='all'?'Cả nhóm dự án':PEOPLE[to]);
+ $('bubble').innerHTML=`${$('msg').value.trim()?`<p>${esc($('msg').value.trim())}</p>`:''}${share.answer?`<p class="msg-ans"><strong>Kết quả tra cứu:</strong> ${esc(share.answer)}</p>`:''}${share.lines.map(id=>{const l=LINE[id];return `<div class="quote-card"><span class="mts">▶ ${l.t}</span> <strong>${esc(SHORT[l.sp])}:</strong> “${esc(l.text)}”</div>`}).join('')}<div class="msg-foot">Họp kiểm tra tiến độ dự án · 02/12 · Bấm mốc thời gian để nghe đúng đoạn (liên kết mô phỏng)</div>`;
+}
+function setTimeline(isSent){$('tlSend').className='event '+(isSent?'done':'current');$('tlSend').querySelector('strong').textContent=isSent?'Đã gửi':'Đang chờ bạn duyệt';$('tlSendText').textContent=isSent?'Trong bản mô phỏng':'Chưa gửi tin nhắn nào';$('tlOpen').className='event'+(isSent?' current':'')}
+function sendShare(){if(sent)return;sent=true;const to=$('to').value;$('sendBtn').disabled=true;$('cancelBtn').disabled=true;setTimeline(true);$('result').innerHTML=`<div class="success"><strong>Đã gửi trong bản mô phỏng</strong> tới ${esc(to==='all'?'cả nhóm dự án':PEOPLE[to])}.<br><span class="small">Không có tin nhắn thật nào được gửi.</span><div class="actions"><button class="btn ghost" onclick="undoShare()">Hoàn tác</button></div></div>`}
+function undoShare(){sent=false;$('sendBtn').disabled=false;$('cancelBtn').disabled=false;setTimeline(false);$('result').innerHTML='<div class="notice">Đã hoàn tác. Tin nhắn quay lại trạng thái <strong>chờ bạn duyệt</strong>.</div>'}
+function cancelShare(){$('result').innerHTML='<div class="notice">Đã hủy. Không có tin nhắn nào được gửi.</div>'}
+
+function resetAll(){setPlaying(false);pos=0;filt={sp:'all',type:'all'};lastRes=null;share=null;sent=false;$('q').value='';$('answer').innerHTML='<div class="empty">Chọn một câu gợi ý hoặc tự gõ câu hỏi.<br>Kết quả luôn kèm câu gốc và mốc thời gian.</div>';$('result').innerHTML='';renderFilters();applyFilters();highlight([]);updatePlayer();go(1)}
+renderChips();renderChapters();renderTranscript();renderFilters();applyFilters();updatePlayer();
+</script>
+</body>
+</html>
