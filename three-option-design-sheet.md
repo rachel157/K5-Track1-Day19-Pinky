@@ -15,6 +15,51 @@
 | 5 | Cơ chế nhắc việc theo deadline và yêu cầu người phụ trách xác nhận | Không AI |
 | 6 | Đánh dấu quyết định/đầu việc ngay trong lúc họp (bằng shortcut hoặc tag) | Không AI |
 
+## Option C — Follow-through Coordinator (Phạm Việt Hưng — 2A202603370)
+
+### Cơ chế
+
+AI biến transcript thành Action Queue, phát hiện task thiếu owner/deadline hoặc có mâu thuẫn, rồi đề xuất các bước follow-through. Người dùng giám sát và duyệt trước khi AI gửi yêu cầu xác nhận hoặc chuẩn bị nhắc deadline.
+
+### Luồng tương tác
+
+```text
+Transcript
+→ AI tạo Action Queue
+→ AI phát hiện task thiếu owner/deadline
+→ Người dùng xem bằng chứng và đề xuất xử lý
+→ Người dùng duyệt/sửa/hủy hành động
+→ Gửi task cho owner xác nhận
+→ Theo dõi trạng thái xác nhận
+```
+
+### AI Action
+
+- Trích xuất decisions/tasks/owners/deadlines.
+- Phát hiện task thiếu owner, deadline chưa rõ hoặc dữ liệu mâu thuẫn.
+- Đề xuất gửi owner xác nhận, hỏi lại nhóm hoặc đánh dấu cần xử lý thủ công.
+- Chuẩn bị nội dung thông báo và nhắc deadline nhưng không tự gửi khi chưa được duyệt.
+
+### User Action
+
+- Kiểm tra bằng chứng transcript.
+- Chọn cách xử lý cảnh báo.
+- Sửa nội dung task, owner hoặc deadline.
+- Duyệt, hủy hoặc chỉnh nội dung trước khi gửi.
+- Chọn task đưa vào theo dõi.
+
+### Impact trực tiếp
+
+Đưa task từ trạng thái “được nói trong cuộc họp” sang trạng thái “đã gửi xác nhận/đang theo dõi”, giúp giảm nguy cơ quên việc hoặc giao sai người.
+
+### Primary Trade-off
+
+Giảm việc theo dõi thủ công và tác động trực tiếp đến tiến độ, nhưng cần kiểm tra kỹ trước khi gửi nhầm owner, deadline hoặc lời nhắc.
+
+### Critical Interaction cần prototype
+
+AI phát hiện một task thiếu owner và deadline tương đối. Người dùng phải xem evidence, chọn hành động xử lý, chỉnh nội dung nếu cần và duyệt hoặc hủy việc gửi yêu cầu xác nhận.
+
 ## 70% Invariants
 
 - **Target User:** Người chủ trì hoặc người được phân công tổng hợp biên bản và theo dõi đầu việc sau họp.

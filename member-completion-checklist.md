@@ -16,8 +16,8 @@
 
 ### Trách nhiệm cần chốt
 
-- [ ] Nhóm xác nhận Hưng phụ trách Option: `A / B / C`
-- [ ] Ghi tên Option vào `TEAM.md`.
+- [x] Hưng phụ trách **Option C — Follow-through Coordinator**.
+- [x] Đã ghi tên Option vào `TEAM.md`.
 
 ### Công việc thiết kế
 

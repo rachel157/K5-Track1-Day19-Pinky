@@ -1,6 +1,7 @@
 # Prototype Feedback — 2A202603370
 
-- **Facilitator:** Phạm Việt Hưng
+- **Facilitator:** Phạm Việt Hưng — `2A202603370`
+- **Option phụ trách:** Option C — Follow-through Coordinator
 - **Tester ngày 17 cần mời lại:** Võ Quang Hiếu
 - **Lịch test ngày 19:** TODO — chưa có xác nhận trong tài liệu.
 

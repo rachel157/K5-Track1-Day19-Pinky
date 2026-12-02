@@ -2,7 +2,7 @@
 
 | Họ tên | Mã học viên | Trách nhiệm ngày 19 |
 |---|---|---|
-| Phạm Việt Hưng | 2A202603370 | TODO: chốt Option A/B/C |
+| Phạm Việt Hưng | 2A202603370 | Option C — Follow-through Coordinator |
 | Võ Thị Phương Nhung | 2A202603918 | TODO: chốt Option A/B/C |
 | Chu Mai Hồng | 2A202603377 | TODO: chốt Option A/B/C |
 

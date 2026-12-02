@@ -42,7 +42,7 @@ Chưa chốt tại Giai đoạn 0. Xem `three-option-design-sheet.md`.
 
 ## 4. Đóng góp của từng thành viên
 
-- **Phạm Việt Hưng — 2A202603370:** TODO: option phụ trách, Decision Table, hỗ trợ đồng đội.
+- **Phạm Việt Hưng — 2A202603370:** Phụ trách Option C — Follow-through Coordinator; TODO: hoàn thiện prototype, Decision Table và hỗ trợ kiểm tra chéo.
 - **Võ Thị Phương Nhung — 2A202603918:** TODO: option phụ trách, Decision Table, hỗ trợ đồng đội.
 - **Chu Mai Hồng — 2A202603377:** TODO: option phụ trách, Decision Table, hỗ trợ đồng đội.
 
