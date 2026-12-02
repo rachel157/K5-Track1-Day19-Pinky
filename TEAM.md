@@ -4,7 +4,7 @@
 |---|---|---|
 | Phạm Việt Hưng | 2A202603370 | Option C — Follow-through Coordinator |
 | Võ Thị Phương Nhung | 2A202603918 | TODO: chốt Option A/B/C |
-| Chu Mai Hồng | 2A202603377 | TODO: chốt Option A/B/C |
+| Chu Mai Hồng | 2A202603377 | Option B — Resolution Workspace |
 
 - **Tên nhóm:** Pinky
 - **Case:** Case 6 — Meeting notes: Biên bản và chia việc tự động

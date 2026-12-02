@@ -33,18 +33,18 @@ Nhóm tiếp tục đúng case đã chọn ở ngày 17.
 
 ## 3. Three Solution Options
 
-Option C đã được Phạm Việt Hưng thiết kế và dựng prototype. Option A/B vẫn chờ các thành viên còn lại chốt và triển khai.
+Option C đã được Phạm Việt Hưng thiết kế và dựng prototype. Option B đã có prototype local do Chu Mai Hồng phụ trách; Option A vẫn chờ thành viên phụ trách bổ sung.
 
 - Option A: `TODO — thành viên phụ trách bổ sung.`
-- Option B: `TODO — thành viên phụ trách bổ sung.`
+- Option B — Resolution Workspace: người dùng tra cứu transcript bằng câu hỏi hoặc từ khóa, xem đoạn nguồn kèm mốc thời gian, nhận trạng thái không rõ/không có khi bản ghi không đủ căn cứ, rồi tự duyệt việc chia sẻ đoạn trích mô phỏng.
 - Option C — Follow-through Coordinator: AI phát hiện task thiếu owner/deadline, hiển thị evidence và chuẩn bị hành động xác nhận; người dùng duyệt trước khi gửi.
-- Link prototype: xem `prototype-link.md`; file prototype Option C: `prototype/option-c.html`.
+- Link prototype: xem `prototype-link.md`; file prototype Option B: `prototype/option-b.html`; file prototype Option C: `prototype/option-c.html`.
 
 ## 4. Đóng góp của từng thành viên
 
 - **Phạm Việt Hưng — 2A202603370:** Phụ trách Option C — Follow-through Coordinator. Đã hoàn thiện đặc tả Critical Interaction, Common Transcript Fixture, Action Queue/canned messages, trạng thái Approve/Cancel/Undo/Reset và prototype HTML tại `prototype/option-c.html`. Đã khai báo dữ liệu synthetic và hỗ trợ kiểm tra tính nhất quán của flow.
 - **Võ Thị Phương Nhung — 2A202603918:** TODO: option phụ trách, Decision Table, hỗ trợ đồng đội.
-- **Chu Mai Hồng — 2A202603377:** TODO: option phụ trách, Decision Table, hỗ trợ đồng đội.
+- **Chu Mai Hồng — 2A202603377:** Phụ trách Option B — Resolution Workspace. Đã dựng prototype tra cứu transcript với câu hỏi/từ khóa, evidence kèm timestamp, trạng thái không rõ/không có, chia sẻ đoạn trích có bước duyệt, cancel/undo/reset tại `prototype/option-b.html`. Các hành vi tester và kết luận validation vẫn `TODO` cho đến khi test thực tế.
 
 ## 5. Dữ liệu kiểm thử và bài học
 

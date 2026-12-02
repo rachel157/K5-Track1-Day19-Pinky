@@ -119,30 +119,30 @@
 
 ### Trách nhiệm cần chốt
 
-- [ ] Nhóm xác nhận Hồng phụ trách Option: `A / B / C`
-- [ ] Ghi tên Option vào `TEAM.md`.
+- [x] Nhóm xác nhận Hồng phụ trách **Option B — Resolution Workspace**.
+- [x] Ghi tên Option vào `TEAM.md`.
 
 ### Công việc thiết kế
 
-- [ ] Hoàn thiện cơ chế Option được phân công trong `three-option-design-sheet.md`.
-- [ ] Mô tả rõ User Action, AI Action, Trigger và Primary Trade-off.
-- [ ] Điền 4 trụ cột Human–AI cho Option:
-  - [ ] Expectation
-  - [ ] Role & Agency
-  - [ ] Evidence & Uncertainty
-  - [ ] Control & Recovery
-- [ ] Kiểm tra Option dùng chung 70% context/task/data với A và B.
-- [ ] Kiểm tra Option khác A và B về cơ chế, không chỉ về giao diện.
+- [x] Hoàn thiện cơ chế Option B trong `three-option-design-sheet.md`.
+- [x] Mô tả rõ User Action, AI Action, Trigger và Primary Trade-off.
+- [x] Điền 4 trụ cột Human–AI cho Option B:
+  - [x] Expectation
+  - [x] Role & Agency
+  - [x] Evidence & Uncertainty
+  - [x] Control & Recovery
+- [x] Kiểm tra Option B dùng chung 70% context/task/data với A và C.
+- [x] Kiểm tra Option B khác A và C về cơ chế, không chỉ về giao diện.
 
 ### Công việc prototype
 
-- [ ] Dựng phần Option được phân công.
-- [ ] Có màn hình Common Context dùng chung.
-- [ ] Có Critical Interaction thể hiện đúng cơ chế của Option.
-- [ ] Có Result / User Decision.
-- [ ] Có minh chứng nguồn hoặc cảnh báo không chắc chắn.
-- [ ] Có Edit, Reject, Undo hoặc đường phục hồi phù hợp.
-- [ ] Có nút Reset về trạng thái ban đầu.
+- [x] Dựng phần Option B trong `prototype/option-b.html`.
+- [x] Có màn hình Common Context dùng chung.
+- [x] Có Critical Interaction tra cứu/evidence đúng cơ chế Option B.
+- [x] Có Result / User Decision trước khi chia sẻ.
+- [x] Có minh chứng nguồn, timestamp và cảnh báo không chắc chắn.
+- [x] Có Edit, Cancel, Undo hoặc đường phục hồi phù hợp.
+- [x] Có nút Reset về trạng thái ban đầu.
 - [ ] Bấm thử Option của Hưng và Nhung trong kiểm tra chéo.
 - [ ] Ghi lỗi phát hiện được vào issue hoặc ghi chú nhóm.
 
@@ -158,8 +158,8 @@
 
 ### Trước khi nộp
 
-- [ ] Hoàn thiện phần đóng góp của Hồng trong `README.md` bằng lời của mình.
-- [ ] Kiểm tra link prototype mình phụ trách.
+- [x] Hoàn thiện phần đóng góp của Hồng trong `README.md` bằng mô tả hành vi prototype đã triển khai.
+- [x] Kiểm tra link prototype mình phụ trách.
 - [ ] Xác nhận link mở được ở cửa sổ ẩn danh.
 - [ ] Ghi việc sử dụng AI thực tế vào `ai-support-log.md`.
 - [ ] Báo cho nhóm khi hoàn tất.

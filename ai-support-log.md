@@ -10,6 +10,7 @@ Nhật ký này chỉ ghi việc sử dụng AI thực tế. Không dùng AI đ�
 |---|---|---|---|---|
 | Phạm Việt Hưng / trợ lý AI | Claude | Rà soát tài liệu ngày 17, xác định đủ 5 đầu vào, soạn checklist và cấu trúc repo ngày 19 | Checklist Giai đoạn 0, bộ khung repo và bản nháp Chặng 1–3 | Nhóm phải đối chiếu với tài liệu gốc; các lịch test, hành vi tester và kết luận chưa có dữ liệu đều giữ `TODO` |
 | Phạm Việt Hưng | Claude | Tạo transcript fixture mô phỏng và đặc tả Critical Interaction cho Option C | Common Transcript Fixture, Action Queue và flow xử lý task thiếu owner/deadline | Hưng phải tự kiểm tra tính nhất quán với Hypothesis Problem; dữ liệu được đánh dấu synthetic và không dùng làm evidence người dùng thật |
+| Chu Mai Hồng | Claude | Đối chiếu prototype Option B hiện có với cấu trúc báo cáo Option C và rà soát các phần hồ sơ còn thiếu | Bổ sung đặc tả cơ chế tra cứu/evidence, Critical Interaction, Human–AI Decision Table, link prototype và checklist Option B | Hồng phải tự review nội dung theo prototype; không điền dữ liệu tester, lịch test, quote, reflection hoặc kết luận validation; transcript/câu trả lời vẫn là synthetic/canned output |
 
 ## Ghi chú liêm chính
 
