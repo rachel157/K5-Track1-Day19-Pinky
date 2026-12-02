@@ -60,13 +60,94 @@ Giảm việc theo dõi thủ công và tác động trực tiếp đến tiến
 
 AI phát hiện một task thiếu owner và deadline tương đối. Người dùng phải xem evidence, chọn hành động xử lý, chỉnh nội dung nếu cần và duyệt hoặc hủy việc gửi yêu cầu xác nhận.
 
-## 70% Invariants
+## Option C — Critical Interaction Specification
+
+### Tình huống
+
+Sau khi phân tích transcript, AI phát hiện Task 1 chưa có owner và deadline “trước cuối tuần” chưa đủ cụ thể. Người dùng phải xử lý cảnh báo trước khi gửi yêu cầu xác nhận.
+
+### Luồng bắt buộc
+
+```text
+Transcript
+→ AI tạo Action Queue
+→ AI phát hiện task thiếu owner/deadline
+→ Người dùng mở evidence
+→ Người dùng chọn cách xử lý
+→ Người dùng xem trước nội dung gửi
+→ Approve / Edit / Cancel
+→ Task chuyển sang Waiting for owner confirmation
+```
+
+### Các lựa chọn xử lý của người dùng
+
+1. **Ask group:** gửi câu hỏi cho nhóm để xác nhận owner hoặc deadline.
+2. **Edit manually:** người dùng tự sửa task, owner hoặc deadline.
+3. **Mark unresolved:** giữ task ở trạng thái cần xử lý thủ công, chưa gửi.
+
+### AI được phép
+
+- Tự phát hiện task có owner/deadline chưa rõ.
+- Đề xuất cách xử lý.
+- Hiển thị đoạn transcript làm evidence.
+- Gắn nhãn độ tin cậy/cảnh báo.
+- Soạn nháp yêu cầu xác nhận, nhưng chưa gửi.
+
+### AI không được phép
+
+- Tự đoán owner khi transcript không nêu rõ.
+- Tự biến “trước cuối tuần” thành một ngày cụ thể.
+- Tự gửi tin nhắn cho nhóm hoặc owner.
+- Tự đặt reminder trước khi người dùng duyệt.
+
+### Kết quả và impact trực tiếp
+
+Sau khi người dùng duyệt, task được đưa sang trạng thái **Waiting for owner confirmation**. Người dùng thấy rõ task nào đã có đủ thông tin, task nào đang chờ xác nhận và ai cần hành động tiếp theo.
+
+### Recovery bắt buộc
+
+- **Edit:** sửa task, owner hoặc deadline.
+- **Reject:** bỏ đề xuất của AI.
+- **Cancel:** hủy trước khi gửi.
+- **Undo:** quay lại trạng thái trước khi duyệt nếu prototype mô phỏng được.
+- **Manual fallback:** tạo hoặc chỉnh task thủ công khi AI không đủ căn cứ.
+
+## 70% Invariants — Common Contract
+
+Ba option bắt buộc giữ nguyên các yếu tố dưới đây để người dùng so sánh cơ chế, không bị phân tâm bởi bối cảnh khác nhau.
 
 - **Target User:** Người chủ trì hoặc người được phân công tổng hợp biên bản và theo dõi đầu việc sau họp.
 - **Situation:** Cuộc họp online kiểm tra tiến độ vừa kết thúc, có nhiều quyết định và đầu việc rải rác.
-- **Task:** Xác nhận quyết định, đầu việc, owner và deadline; chỉnh sửa nếu cần; gửi/chốt danh sách hành động.
-- **Desired Outcome:** Một danh sách hành động chính xác, có owner/deadline rõ và được người dùng xác nhận trước khi chia sẻ.
-- **Content / Data Fixture:** Một transcript giả lập có quyết định, hai đầu việc, owner/deadline rõ ở một đoạn và một điểm không chắc chắn cần kiểm tra. Dữ liệu này là synthetic/canned output và phải ghi trong `ai-support-log.md`.
+- **Task:** Xác nhận quyết định, đầu việc, owner và deadline; xử lý thông tin chưa rõ; gửi yêu cầu xác nhận cho người phụ trách.
+- **Desired Outcome:** Một Action Queue có thể sử dụng ngay, có owner/deadline rõ, được người dùng kiểm tra và xác nhận trước khi chia sẻ.
+- **Content / Data Fixture:** Dùng chung transcript mô phỏng bên dưới cho cả A/B/C.
+
+### Common Transcript Fixture (synthetic)
+
+**Cuộc họp:** Weekly Project Check-in  
+**Thời lượng:** 60 phút  
+**Người tham dự:** Hưng, Nhung, Hồng và một thành viên nhóm trưởng
+
+> **Hưng:** Phần báo cáo tiến độ tuần này cần hoàn thành trước cuối tuần.  
+> **Hồng:** Mình sẽ cập nhật tài liệu dự án trước ngày 05/12.  
+> **Nhung:** Phần prototype thì để mình kiểm tra sau.  
+> **Hưng:** Được, vậy mọi người tự theo dõi phần của mình nhé.
+
+### Các điểm cần giữ nguyên khi dựng prototype
+
+- **Task 1:** Chuẩn bị báo cáo tiến độ.
+- **Owner Task 1:** Chưa xác định.
+- **Deadline Task 1:** “Trước cuối tuần”, chưa phải ngày cụ thể.
+- **Task 2:** Cập nhật tài liệu dự án.
+- **Owner Task 2:** Chu Mai Hồng.
+- **Deadline Task 2:** 05/12.
+- **Task 3:** Kiểm tra prototype.
+- **Owner Task 3:** Võ Thị Phương Nhung.
+- **Deadline Task 3:** Chưa xác định.
+- **Decision:** Nhóm cần chuyển các nội dung trên thành danh sách hành động sau cuộc họp.
+- **Điểm AI phải cảnh báo:** Không được tự đoán owner hoặc biến “trước cuối tuần” thành ngày cụ thể.
+
+> Đây là dữ liệu synthetic/canned output chỉ dùng để kiểm thử prototype, không phải bằng chứng phỏng vấn hay hành vi người dùng thật.
 
 ## 30% Variables across A/B/C
 
