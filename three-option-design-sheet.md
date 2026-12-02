@@ -151,23 +151,23 @@ Ba option bắt buộc giữ nguyên các yếu tố dưới đây để ngườ
 
 ## 30% Variables across A/B/C
 
-| Tiêu chí | Option A — User-led Copilot | Option B — Co-creation Workspace | Option C — Autonomous Agent with Review |
+| Tiêu chí | Option A — Guided Action Builder | Option B — Resolution Workspace | Option C — Follow-through Coordinator |
 |---|---|---|---|
-| Solution Mechanism | Người dùng chọn đoạn transcript và yêu cầu AI trích xuất từng phần. | AI tạo bản nháp decisions/tasks ở workspace riêng để người dùng rà soát. | AI chủ động phát hiện và đề xuất toàn bộ decisions/tasks sau khi transcript được nạp. |
-| User Action | Chọn đoạn, gọi AI, kiểm tra và chấp nhận từng mục. | Rà soát bản nháp, sửa trường, xác nhận từng mục. | Xem cảnh báo/độ tin cậy, mở minh chứng, duyệt hoặc từ chối đề xuất. |
-| AI Action | Chỉ trả gợi ý khi được gọi; không tự ghi vào danh sách. | Tạo bản nháp có thể chỉnh sửa; không gửi/chia sẻ. | Tự tạo danh sách đề xuất và đánh dấu mục chưa chắc chắn; không gửi nếu chưa duyệt. |
-| Trigger | Người dùng bấm gọi trên đoạn đã chọn. | Người dùng bấm “Tạo bản nháp”. | Hệ thống tự khởi tạo sau khi transcript được nạp. |
-| Primary Trade-off | Kiểm soát cao nhưng nhiều thao tác và bỏ sót nếu người dùng không gọi AI. | Cân bằng tốc độ và kiểm soát nhưng cần rà soát bản nháp. | Ít thao tác và bao phủ rộng nhưng rủi ro tin nhầm đề xuất hoặc cảnh báo quá nhiều. |
+| Solution Mechanism | Người dùng chọn đoạn transcript và yêu cầu AI trích xuất từng phần. | AI tạo bản nháp decisions/tasks để người dùng xử lý các điểm mơ hồ trong workspace. | AI tạo Action Queue, phát hiện task thiếu owner/deadline và đề xuất hành động xác nhận/theo dõi. |
+| User Action | Chọn đoạn, gọi AI, kiểm tra và chấp nhận từng mục. | Rà soát bản nháp, sửa trường, giải quyết owner/deadline chưa rõ và chốt danh sách. | Xem cảnh báo/evidence, chọn Ask group/Edit/Mark unresolved, rồi duyệt hoặc hủy hành động gửi. |
+| AI Action | Chỉ trả gợi ý khi được gọi; không tự ghi vào danh sách. | Tạo bản nháp có thể chỉnh sửa; đánh dấu trường cần xác nhận; không gửi/chia sẻ. | Phát hiện rủi ro follow-through, soạn yêu cầu xác nhận và chuẩn bị theo dõi; không tự gửi khi chưa duyệt. |
+| Trigger | Người dùng bấm gọi trên đoạn đã chọn. | Người dùng bấm “Tạo bản nháp”. | Hệ thống tự phân tích sau khi transcript được nạp. |
+| Primary Trade-off | Kiểm soát cao nhưng nhiều thao tác và có thể bỏ sót đoạn chưa chọn. | Cân bằng tốc độ và kiểm soát nhưng cần rà soát nhiều điểm mơ hồ. | Tác động trực tiếp đến xác nhận và theo dõi task, nhưng cần kiểm tra kỹ trước khi gửi nhầm owner/deadline. |
 
 ## Distance Check
 
-- Option A khác Option B ở chỗ: A chỉ sinh gợi ý theo từng đoạn khi người dùng chủ động gọi; B sinh một bản nháp tổng hợp để người dùng chỉnh sửa trong workspace.
-- Option B khác Option C ở chỗ: B chỉ chạy sau khi người dùng kích hoạt và không tạo đề xuất trước; C tự chạy sau khi transcript được nạp và đưa ra danh sách cần duyệt.
-- Option A khác Option C ở chỗ: A để người dùng quyết định phạm vi trích xuất trước khi AI làm; C để AI chủ động phát hiện phạm vi và người dùng giám sát kết quả.
+- Option A khác Option B ở chỗ: A chỉ sinh gợi ý theo từng đoạn khi người dùng chủ động gọi; B sinh một bản nháp tổng hợp để người dùng xử lý các điểm mơ hồ trong workspace.
+- Option B khác Option C ở chỗ: B dừng ở việc giúp người dùng chốt bản nháp; C tiếp tục chuẩn bị hành động xác nhận và theo dõi task sau khi phát hiện rủi ro follow-through.
+- Option A khác Option C ở chỗ: A để người dùng quyết định phạm vi trích xuất trước khi AI làm; C tự phát hiện rủi ro trong Action Queue và đề xuất tác động tiếp theo, nhưng vẫn yêu cầu người dùng duyệt.
 
 ## Human–AI Decision Table
 
-| Trụ cột | Option A — User-led Copilot | Option B — Co-creation Workspace | Option C — Autonomous Agent with Review |
+| Trụ cột | Option A — Guided Action Builder | Option B — Resolution Workspace | Option C — Follow-through Coordinator |
 |---|---|---|---|
 | Expectation | Nhãn rõ “AI chỉ phân tích đoạn bạn chọn khi được gọi; không tự lưu”. | Thông báo “AI tạo bản nháp từ transcript; bạn cần rà soát trước khi chốt”. | Thông báo “AI tự phát hiện đề xuất; có thể bỏ sót hoặc gán sai owner/deadline; chưa chia sẻ cho nhóm”. |
 | Role & Agency | AI **Ask** bằng thao tác gọi; người dùng quyết định phạm vi và chấp nhận từng mục. | AI **Ask** qua bản nháp; người dùng sửa và quyết định mục nào được giữ. | AI được **Act** ở bước tạo đề xuất rủi ro thấp; **Ask** trước khi lưu/chia sẻ; không tự gửi thông báo. |
@@ -176,9 +176,9 @@ Ba option bắt buộc giữ nguyên các yếu tố dưới đây để ngườ
 
 ## Phân công thành viên
 
-- Option A: TODO — nhóm cần xác nhận người phụ trách.
-- Option B: TODO — nhóm cần xác nhận người phụ trách.
-- Option C: TODO — nhóm cần xác nhận người phụ trách.
+- Option A — Guided Action Builder: TODO — thành viên phụ trách xác nhận.
+- Option B — Resolution Workspace: TODO — thành viên phụ trách xác nhận.
+- Option C — Follow-through Coordinator: Phạm Việt Hưng (`2A202603370`).
 
 ## Công cụ prototype
 
