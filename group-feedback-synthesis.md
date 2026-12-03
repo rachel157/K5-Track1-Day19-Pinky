@@ -1,19 +1,25 @@
 # Group Feedback Synthesis
 
-> Chỉ hoàn thiện sau khi cả 3 tester đã trải nghiệm đầy đủ A/B/C. Không điền dữ liệu giả.
+> Tổng hợp từ 3 phiên kiểm thử độc lập trên trọn bộ A/B/C: `prototype-feedback-2A202603370.md` (Hưng — Võ Quang Hiếu), `prototype-feedback-2A202603918.md` (Nhung — Interviewee N01), `prototype-feedback-2A202603377.md` (Hồng — Nguyễn Tuấn Phong).
 
 ## So sánh 3 phiên
 
-| Nội dung | Tester 1 — 2A202603370 | Tester 2 — 2A202603918 | Tester 3 — 2A202603377 | Pattern / điểm đối lập |
+| Nội dung | Tester 1 — `2A202603370` (Võ Quang Hiếu) | Tester 2 — `2A202603918` (Interviewee N01) | Tester 3 — `2A202603377` (Nguyễn Tuấn Phong) | Pattern / điểm đối lập |
 |---|---|---|---|---|
-| First Action | TODO | TODO | TODO | TODO |
-| Major Breakdown | TODO | TODO | TODO | TODO |
-| Control Taken | TODO | TODO | TODO | TODO |
-| Selected Option | TODO | TODO | TODO | TODO |
-| Key Trade-off | TODO | TODO | TODO | TODO |
+| **First Action** | Ở B tự gõ câu hỏi (không dùng câu gợi ý); ở C và A bấm ngay nút chính. Cả 3 bản rõ điểm bắt đầu. | Nhìn khung tóm tắt rồi bấm ngay nút xanh `Rà soát biên bản nháp` (A); cả 3 bản rõ điểm bắt đầu. | Bấm thẳng vào câu hỏi gợi ý đầu tiên ở Option B thay vì tự gõ. | **Pattern:** Điểm bắt đầu ở cả 3 prototype đều rõ ràng. **Đối lập:** Ở B, Tester 1 tự gõ câu hỏi còn Tester 3 chọn câu gợi ý sẵn. |
+| **Major Breakdown** | C thiếu bản ghi nên không kiểm chứng được và bỏ sót 2 việc; gửi 1/3 việc nhưng trông như đã gửi hết; sửa xong trạng thái không đổi. B có dòng ngữ cảnh chữ xám khó hiểu; A đổi `"hôm nay"` → `02/12` buộc tự nhớ ngày họp. | C có nút `Xử lý thông tin chưa rõ` ngay trên việc đủ thông tin; tưởng bấm vào `Kiểm tra bản mẫu` sẽ gửi hỏi Nhung nhưng chỉ mở sửa tay; sửa xong thẻ vẫn `Chưa rõ` (hỏi điều phối 1 lần); Reset không xóa sạch. A gây sợ bấm `Duyệt, nhờ nhóm xác nhận...` sẽ gửi luôn; bỏ sót việc ở `00:17:05`. | Hỏi điều phối 2 lần (audio ở B không có tiếng; cách gửi xác nhận cho `Kiểm tra bản mẫu` ở C). A bị chựng khi nút `Xem trước` bị mờ (chưa thấy cần duyệt cả Quyết định) và sửa Tóm tắt làm mất timestamp. B tưởng tự gõ sẽ có tóm tắt AI nhưng chỉ lọc từ khóa. | **Pattern lớn nhất:** Cả 3 phiên đều tắc ở **Option C** do thiếu minh chứng đầy đủ, nhãn nút lệch kỳ vọng và trạng thái sau sửa/gửi không cập nhật rõ. Ở **Option A**, cả 3 phiên đều có ma sát nhỏ về trạng thái duyệt/nhãn nút/mất timestamp hoặc bỏ sót việc ngoài vùng cảnh báo vàng. |
+| **Control Taken** | Dùng `Hoàn tác` ở B, thêm việc bị sót ở A; bị kẹt ở C do sửa xong không cập nhật. `0` lần hỏi trợ giúp. | Sửa và `Hoàn tác` ở A mượt; bị kẹt ở C khi số đếm không đổi và Reset không sạch. `1` lần hỏi trợ giúp. | Đổi câu hỏi, lọc bản ghi, sửa lời nhắn ở B dễ dàng; phát hiện mất mốc thời gian khi sửa Tóm tắt ở A. `2` lần hỏi trợ giúp. | **Pattern:** Cơ chế sửa/hoàn tác hoạt động tốt hơn rõ rệt ở A và B so với C; người dùng chủ động kiểm chứng câu gốc khi có sẵn evidence (A và B). |
+| **Selected Option** | **Option A** | **Option A** | **Option B** | **2 chọn A · 1 chọn B · 0 chọn C.** Không có phương án thắng tuyệt đối; phân kỳ giữa nhu cầu chốt biên bản ngay sau họp (A) và nhu cầu tra cứu nhanh khi cần (B). |
+| **Key Trade-off** | Chấp nhận duyệt từng mục để có biên bản đủ việc và có câu gốc đối chiếu. | Chấp nhận tốn công duyệt từng mục bằng tay để đổi lấy sự yên tâm, đầy đủ và có câu gốc trước khi gửi nhóm. | Chấp nhận không có biên bản tổng hợp sẵn ngay sau họp để đổi lấy tốc độ tìm đúng câu gốc kèm mốc thời gian bất cứ lúc nào cần. | **Pattern đánh đổi:** Cả 3 tester đều ưu tiên **có câu gốc để tự kiểm chứng** hơn là tự động điều phối thiếu minh bạch (C). |
 
 ## Group Next Change
 
-- **Một Next Change duy nhất:** TODO — chỉ quyết định dựa trên dữ liệu của 3 phiên.
-- **Dữ kiện dẫn đến quyết định:** TODO
-- **Still Unproven:** TODO
+- **Một Next Change duy nhất:** **Lấy Option A (Biên bản nháp có kiểm chứng) làm luồng chính sau họp, tích hợp công cụ tìm kiếm/lọc câu gốc theo từ khóa của Option B ngay vào bảng Bản chép lời của A, đồng thời làm rõ các điểm gây ngập ngừng khi rà soát của A** (gắn nhãn rõ `"Đề xuất hạn 02/12 (ngày họp) — chờ xác nhận"`, phân biệt rõ nút *"Chốt vào bản nháp"* với *"Gửi vào nhóm"*, hiển thị rõ mục nào còn thiếu khi nút `Xem trước` đang khóa, và giữ nguyên mốc thời gian khi người dùng sửa phần Tóm tắt).
+- **Dữ kiện dẫn đến quyết định:**
+  1. `2/3` tester (Võ Quang Hiếu, Interviewee N01) chọn **Option A** vì cần biên bản đủ đầu việc kèm câu gốc trước khi gửi nhóm; `1/3` tester (Nguyễn Tuấn Phong) chọn **Option B** vì cần tra cứu nhanh câu gốc kèm mốc thời gian mà không phải duyệt nhiều bước.
+  2. `3/3` tester đều dựa vào câu gốc/minh chứng để tin kết quả AI (mở câu gốc ở A/B; không kiểm chứng được ở C nên bỏ sót 2 việc ở phiên 1 và phải hỏi điều phối ở phiên 2, 3).
+  3. Các điểm nghẽn cụ thể trên Option A xuất hiện lặp lại ở cả 3 phiên: hiểu nhầm nhãn nút `Duyệt, nhờ nhóm xác nhận...` (phiên 2), phải tự nhớ ngày họp ở mục `"hôm nay" → 02/12` (phiên 1), chựng lại khi nút `Xem trước` bị mờ và mất mốc thời gian khi sửa Tóm tắt (phiên 3), lướt qua mục tin cậy Cao nên không thấy việc bị sót ở `00:17:05` (phiên 2).
+- **Still Unproven:**
+  1. **Hiệu quả follow-through sau khi gửi biên bản:** Chưa chứng minh được liệu sau khi gửi biên bản từ Option A vào nhóm chat, các thành viên có thực sự đọc và xác nhận đầu việc hay vẫn bỏ sót/trễ deadline (Option C không được chọn trong đợt test này một phần lớn do lỗi tương tác và thiếu bản ghi, chứ chưa bác bỏ hoàn toàn nhu cầu follow-through).
+  2. **Khả năng mở rộng của thao tác duyệt từng mục:** Chưa kiểm chứng liệu người dùng có còn sẵn sàng duyệt từng mục ở Option A khi cuộc họp dài 1–2 tiếng phát sinh nhiều đầu việc hơn (10–15 việc) và có nhiều mục bị AI bỏ sót.
+  3. **Giới hạn mẫu:** 3 phiên thử nghiệm ngắn chỉ đủ để phát hiện lỗi tương tác và chọn hướng cải tiến cho vòng kế tiếp, **không** dùng để kết luận giải pháp đã được chứng minh (validated) ngoài thực tế.

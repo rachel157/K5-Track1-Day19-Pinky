@@ -3,7 +3,7 @@
 | Họ tên | Mã học viên | Trách nhiệm ngày 19 |
 |---|---|---|
 | Phạm Việt Hưng | 2A202603370 | Option C — Follow-through Coordinator |
-| Võ Thị Phương Nhung | 2A202603918 | TODO: chốt Option A/B/C |
+| Võ Thị Phương Nhung | 2A202603918 | Option A — Biên bản nháp có kiểm chứng (Verified Draft Minutes) |
 | Chu Mai Hồng | 2A202603377 | Option B — Resolution Workspace |
 
 - **Tên nhóm:** Pinky

@@ -40,8 +40,8 @@
 - [ ] Có minh chứng nguồn hoặc cảnh báo không chắc chắn.
 - [ ] Có Edit, Reject, Undo hoặc đường phục hồi phù hợp.
 - [ ] Có nút Reset về trạng thái ban đầu.
-- [ ] Bấm thử Option của Nhung và Hồng trong kiểm tra chéo.
-- [ ] Ghi lỗi phát hiện được vào issue hoặc ghi chú nhóm.
+- [x] Bấm thử Option của Nhung và Hồng trong kiểm tra chéo.
+- [x] Ghi lỗi phát hiện được vào issue hoặc ghi chú nhóm. (xem `cross-test-notes.md`)
 
 ### Phiên test cá nhân
 
@@ -91,8 +91,8 @@
 - [ ] Có minh chứng nguồn hoặc cảnh báo không chắc chắn.
 - [ ] Có Edit, Reject, Undo hoặc đường phục hồi phù hợp.
 - [ ] Có nút Reset về trạng thái ban đầu.
-- [ ] Bấm thử Option của Hưng và Hồng trong kiểm tra chéo.
-- [ ] Ghi lỗi phát hiện được vào issue hoặc ghi chú nhóm.
+- [x] Bấm thử Option của Hưng và Hồng trong kiểm tra chéo.
+- [x] Ghi lỗi phát hiện được vào issue hoặc ghi chú nhóm. (xem `cross-test-notes.md`)
 
 ### Phiên test cá nhân
 
@@ -143,8 +143,8 @@
 - [x] Có minh chứng nguồn, timestamp và cảnh báo không chắc chắn.
 - [x] Có Edit, Cancel, Undo hoặc đường phục hồi phù hợp.
 - [x] Có nút Reset về trạng thái ban đầu.
-- [ ] Bấm thử Option của Hưng và Nhung trong kiểm tra chéo.
-- [ ] Ghi lỗi phát hiện được vào issue hoặc ghi chú nhóm.
+- [x] Bấm thử Option của Hưng và Nhung trong kiểm tra chéo.
+- [x] Ghi lỗi phát hiện được vào issue hoặc ghi chú nhóm. (xem `cross-test-notes.md`)
 
 ### Phiên test cá nhân
 
@@ -176,7 +176,7 @@
 - [ ] Mỗi Option có 2–3 màn hình/trạng thái và tự vận hành được.
 - [ ] Không dùng API thật hoặc backend phức tạp nếu không cần thiết.
 - [ ] Có reset path và recovery path.
-- [ ] Cả nhóm kiểm thử chéo A/B/C trước khi mời tester.
+- [x] Cả nhóm kiểm thử chéo A/B/C trước khi mời tester. (xem `cross-test-notes.md`)
 
 ### Kiểm thử
 
